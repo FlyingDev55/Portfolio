@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --background-color: #042639;
+  --primary-color: #f28a62;
+  --secondary-color: #f8f5ec;
+  --inactive-color: #bfc1c3;
+  --error-color: #e44c36;
+  --done-color: #97e163;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--secondary-color);
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 16px;
+}

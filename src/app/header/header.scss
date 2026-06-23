@@ -1,0 +1,89 @@
+.app-header {
+  background-color: var(--primary-color);
+  box-shadow: rgba(0, 0, 0, 0.05) 0 1px 0;
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      line-height: 1;
+      .brand-name {
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .brand-role {
+        font-size: 0.65rem;
+        color: rgba(0, 0, 0, 0.55);
+      }
+    }
+  }
+
+  .main-nav {
+    ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      align-items: center;
+      padding: 0;
+      margin: 0;
+    }
+
+    .main-nav ul li + li {
+      padding-left: 20px;
+      margin-left: 20px;
+      position: relative;
+    }
+    .main-nav ul li + li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 18px;
+      border-left: 1px dotted rgba(0, 0, 0, 0.15);
+    }
+
+    a {
+      color: rgba(0, 0, 0, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 0;
+    }
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .lang-toggle {
+      display: flex;
+      gap: 6px;
+    }
+    .lang {
+      background: transparent;
+      border: none;
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.6);
+      &.active {
+        font-weight: 700;
+        color: rgba(0, 0, 0, 0.9);
+      }
+    }
+  }
+}
