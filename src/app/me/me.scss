@@ -1,20 +1,10 @@
-:host {
-  display: block;
-}
-
 .why-me {
-  --background: #252f35;
-  --accent: #88c2e4;
-  --text: #f4efe7;
-  --icon-background: #31404a;
-
   min-height: 520px;
   display: flex;
   align-items: center;
   box-sizing: border-box;
   padding: 72px 24px;
-  background-color: var(--background);
-  color: var(--text);
+  color: var(--secondary-color);
 
   &__container {
     width: min(100%, 1100px);
@@ -24,7 +14,7 @@
   &__title {
     margin: 0 0 64px;
     text-align: center;
-    color: var(--accent);
+    color: var(--primary-color);
     font-size: clamp(44px, 5vw, 64px);
     font-weight: 500;
     line-height: 1;
@@ -60,10 +50,10 @@
     box-sizing: border-box;
     padding: 10px 28px;
 
-    border: 2px solid var(--accent);
+    border: 2px solid var(--primary-color);
     border-radius: 999px;
 
-    color: var(--accent);
+    color: var(--primary-color);
     text-decoration: none;
     font-size: 17px;
 
@@ -74,8 +64,8 @@
       transform 180ms ease;
 
     &:hover {
-      background-color: var(--accent);
-      color: var(--background);
+      background-color: var(--primary-color);
+      color: var(--background-color);
       transform: translateY(-2px);
     }
 
@@ -117,7 +107,7 @@
     line-height: 1.25;
 
     strong {
-      color: var(--accent);
+      color: var(--primary-color);
       font-weight: 700;
     }
   }
