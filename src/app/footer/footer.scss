@@ -1,0 +1,121 @@
+:host {
+  display: block;
+}
+
+.footer {
+  --footer-background: #88c2e4;
+  --footer-text: #344955;
+
+  width: 100%;
+  min-height: 170px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  padding: 32px 40px;
+
+  background-color: var(--footer-background);
+  color: var(--footer-text);
+
+  &__container {
+    width: min(100%, 1280px);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 32px;
+  }
+
+  &__legal {
+    justify-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  &__legal-link {
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.5);
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+  }
+
+  &__copyright {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  &__brand {
+    justify-self: center;
+    display: block;
+    text-decoration: none;
+    transition: transform 180ms ease;
+
+    &:hover {
+      transform: translateY(-3px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(255, 255, 255, 0.5);
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+  }
+
+  &__logo {
+    width: 72px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  &__socials {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 700px) {
+  .footer {
+    min-height: auto;
+    padding: 40px 24px;
+
+    &__container {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 30px;
+    }
+
+    &__legal {
+      justify-self: center;
+      align-items: center;
+      order: 2;
+    }
+
+    &__brand {
+      order: 1;
+    }
+
+    &__socials {
+      justify-self: center;
+      order: 3;
+    }
+  }
+}

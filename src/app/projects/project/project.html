@@ -1,1 +1,91 @@
-<p>project works!</p>
+<article class="project">
+  <div class="project__container">
+    <div class="project__information">
+      <section class="project-section">
+        <div class="project-section__heading">
+          <span class="project-section__dot" aria-hidden="true"></span>
+
+          <h3 class="project-section__title">About the project</h3>
+
+          <span class="project-section__duration"> Duration: {{ project.duration }} </span>
+        </div>
+
+        <p class="project-section__text">
+          {{ project.description }}
+        </p>
+      </section>
+
+      <section class="project-section">
+        <div class="project-section__heading">
+          <span class="project-section__dot" aria-hidden="true"></span>
+
+          <h3 class="project-section__title">How I have organised my work process</h3>
+        </div>
+
+        <p class="project-section__text">
+          {{ project.workProcess }}
+        </p>
+      </section>
+
+      <section class="project-section">
+        <div class="project-section__heading">
+          <span class="project-section__dot" aria-hidden="true"></span>
+
+          <h3 class="project-section__title">My group work experience</h3>
+        </div>
+
+        <p class="project-section__text">
+          {{ project.groupExperience }}
+        </p>
+      </section>
+    </div>
+
+    <div class="project__preview">
+      <div class="technologies">
+        <p class="technologies__title">Technologies</p>
+
+        <div class="technologies__list">
+          @for (technology of project.technologies; track technology.name) {
+            <div class="technology">
+              <img class="technology__icon" [src]="technology.icon" [alt]="technology.name" />
+
+              <span class="technology__name">
+                {{ technology.name }}
+              </span>
+            </div>
+          }
+        </div>
+      </div>
+
+      <img
+        class="project__image"
+        [src]="project.image"
+        [alt]="project.title + ' project preview'"
+      />
+
+      <div class="project__links">
+        @if (project.liveUrl) {
+          <a
+            class="project__button project__button--primary"
+            [href]="project.liveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Live Test
+          </a>
+        }
+
+        @if (project.githubUrl) {
+          <a
+            class="project__button project__button--secondary"
+            [href]="project.githubUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</article>

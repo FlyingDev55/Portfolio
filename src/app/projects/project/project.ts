@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { ProjectData } from '../projectdata.model';
 
 @Component({
   selector: 'app-project',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './project.html',
   styleUrl: './project.scss',
 })
-export class Project {}
+export class Project {
+  @Input({ required: true }) project!: ProjectData;
+}

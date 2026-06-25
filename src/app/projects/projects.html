@@ -1,1 +1,25 @@
-<p>projects works!</p>
+<section class="projects" id="projects">
+  <div class="projects__container">
+    <h2 class="projects__title">My Projects</h2>
+
+    <div class="projects__tabs" role="tablist" aria-label="Projects">
+      @for (project of projects; track project.id; let index = $index) {
+        <button
+          class="projects__tab"
+          type="button"
+          role="tab"
+          [class.projects__tab--active]="activeProjectIndex === index"
+          [attr.aria-selected]="activeProjectIndex === index"
+          [attr.aria-controls]="'project-panel-' + project.id"
+          (click)="selectProject(index)"
+        >
+          {{ index + 1 }}. {{ project.tabTitle }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="projects__panel" role="tabpanel" [id]="'project-panel-' + activeProject.id">
+    <app-project [project]="activeProject"></app-project>
+  </div>
+</section>

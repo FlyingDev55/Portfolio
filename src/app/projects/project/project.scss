@@ -1,0 +1,265 @@
+:host {
+  display: block;
+}
+
+.project {
+  --accent: #89c3e5;
+  --text: #f3efe8;
+  --background: #2d3a42;
+
+  background-color: var(--background);
+  color: var(--text);
+  padding: 38px 32px 30px;
+
+  &__container {
+    width: min(100%, 1180px);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.85fr);
+    align-items: center;
+    gap: 72px;
+  }
+
+  &__information {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  &__preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 16 / 10;
+    display: block;
+
+    border-radius: 22px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &__links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 28px;
+  }
+
+  &__button {
+    min-width: 125px;
+    min-height: 48px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+    padding: 10px 24px;
+
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 17px;
+
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba(137, 195, 229, 0.4);
+      outline-offset: 4px;
+    }
+
+    &--primary {
+      background-color: var(--accent);
+      color: #253039;
+
+      &:hover {
+        background-color: transparent;
+        color: var(--accent);
+      }
+    }
+
+    &--secondary {
+      background-color: transparent;
+
+      &:hover {
+        background-color: var(--accent);
+        color: #253039;
+      }
+    }
+  }
+}
+
+.project-section {
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  &__dot {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+    background-color: var(--accent);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(22px, 2.3vw, 30px);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  &__duration {
+    margin-left: 12px;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  &__text {
+    max-width: 670px;
+    margin: 12px 0 0 42px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
+
+.technologies {
+  margin-bottom: 24px;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__list {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+  }
+}
+
+.technology {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  &__icon {
+    width: 42px;
+    height: 42px;
+    display: block;
+    object-fit: contain;
+    transition: transform 180ms ease;
+  }
+
+  &__name {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+
+    padding: 4px 8px;
+    border-radius: 6px;
+
+    background-color: #20292f;
+    color: var(--text);
+
+    font-size: 12px;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-4px);
+
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  &:hover {
+    .technology__icon {
+      transform: translateY(-3px);
+    }
+
+    .technology__name {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+}
+
+@media (max-width: 950px) {
+  .project {
+    &__container {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    &__preview {
+      width: min(100%, 580px);
+      justify-self: center;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .project {
+    padding: 36px 20px;
+
+    &__container {
+      gap: 48px;
+    }
+
+    &__links {
+      width: 100%;
+      gap: 16px;
+    }
+
+    &__button {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .project-section {
+    &__heading {
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    &__dot {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+    }
+
+    &__duration {
+      width: 100%;
+      margin-left: 30px;
+    }
+
+    &__text {
+      margin-left: 30px;
+      font-size: 15px;
+    }
+  }
+}

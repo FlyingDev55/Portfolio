@@ -1,1 +1,43 @@
-<p>feedback works!</p>
+<section class="feedback" id="feedback">
+  <div class="feedback__container">
+    <h2 class="feedback__title">Need a teamplayer? Here’s what my colleagues say about me</h2>
+
+    <div class="feedback__list">
+      @for (item of feedbacks; track item.name) {
+        <article class="feedback-card">
+          <img
+            class="feedback-card__shape"
+            src="assets/feedback/feedback-shape.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <div class="feedback-card__content">
+            <header class="feedback-card__header">
+              <h3 class="feedback-card__name">
+                {{ item.name }}
+              </h3>
+
+              <p class="feedback-card__project">
+                Project
+                <span>{{ item.project }}</span>
+              </p>
+            </header>
+
+            <blockquote class="feedback-card__quote">“{{ item.quote }}”</blockquote>
+
+            <a
+              class="feedback-card__link"
+              [href]="item.linkedInUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Open LinkedIn profile of ' + item.name"
+            >
+              LinkedIn Profile
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,1 +1,15 @@
-<p>footer works!</p>
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__legal">
+      <a class="footer__legal-link" routerLink="/legal-notice"> Legal notice </a>
+
+      <p class="footer__copyright">© Sahin Varol {{ currentYear }}</p>
+    </div>
+
+    <a class="footer__brand" routerLink="/" aria-label="Zur Startseite">
+      <img class="footer__logo" src="assets/footer/logo.svg" alt="Sahin Varol Developer Logo" />
+    </a>
+
+    <app-socialmedia class="footer__socials"></app-socialmedia>
+  </div>
+</footer>

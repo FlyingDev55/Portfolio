@@ -1,1 +1,129 @@
-<p>contact works!</p>
+<section class="contact" id="contact">
+  <div class="contact__container">
+    <div class="contact__heading">
+      <h2 class="contact__title">Contact me</h2>
+
+      <button
+        class="contact__scroll-top"
+        type="button"
+        aria-label="Scroll to top"
+        (click)="scrollToTop()"
+      >
+        <img src="assets/contact/arrow-up.svg" alt="" aria-hidden="true" />
+      </button>
+    </div>
+
+    <div class="contact__introduction">
+      <p class="contact__description">
+        I am currently looking for new opportunities as a .NET Fullstack Developer. Feel free to get
+        in touch if you are interested in working together or would like to learn more about my
+        experience and projects.
+      </p>
+
+      <address class="contact__details">
+        <a class="contact-detail" href="mailto:fohrer.developer@gmail.com">
+          <img
+            class="contact-detail__icon"
+            src="assets/contact/email.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <span> E-mail: sahin@varol-dev.com </span>
+        </a>
+
+        <a class="contact-detail" href="tel:+49156 792 39 729">
+          <img
+            class="contact-detail__icon"
+            src="assets/contact/phone.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <span> Tel: 0156 792 39 729 </span>
+        </a>
+      </address>
+    </div>
+
+    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="contact-form__row">
+        <div class="form-field">
+          <label for="contact-name"> Your name </label>
+
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [class.form-field__control--invalid]="
+              nameControl.invalid && (nameControl.touched || isSubmitted)
+            "
+          />
+
+          @if (nameControl.invalid && (nameControl.touched || isSubmitted)) {
+            <p class="form-field__error">Please enter your name.</p>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email"> Your Email </label>
+
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [class.form-field__control--invalid]="
+              emailControl.invalid && (emailControl.touched || isSubmitted)
+            "
+          />
+
+          @if (emailControl.invalid && (emailControl.touched || isSubmitted)) {
+            <p class="form-field__error">Please enter a valid email address.</p>
+          }
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="contact-message"> Your Message </label>
+
+        <textarea
+          id="contact-message"
+          formControlName="message"
+          rows="6"
+          [class.form-field__control--invalid]="
+            messageControl.invalid && (messageControl.touched || isSubmitted)
+          "
+        ></textarea>
+
+        @if (messageControl.invalid && (messageControl.touched || isSubmitted)) {
+          <p class="form-field__error">Please enter a message with at least 10 characters.</p>
+        }
+      </div>
+
+      <div class="contact-form__footer">
+        <div class="privacy">
+          <label class="privacy__label">
+            <input class="privacy__checkbox" type="checkbox" formControlName="privacyAccepted" />
+
+            <span class="privacy__custom-checkbox" aria-hidden="true"></span>
+
+            <span class="privacy__text">
+              I've read the
+              <a href="/privacy-policy"> privacy policy </a>
+              and agree to the processing of my data as outlined.
+            </span>
+          </label>
+
+          @if (privacyControl.invalid && (privacyControl.touched || isSubmitted)) {
+            <p class="privacy__error">Please accept the privacy policy.</p>
+          }
+        </div>
+
+        <button class="contact-form__submit" type="submit" [disabled]="contactForm.invalid">
+          Send
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
