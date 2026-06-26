@@ -10,7 +10,7 @@
   --mobile-header-background: rgba(3, 44, 60, 0.94);
 
   width: 100%;
-  min-height: 96px;
+  min-height: 112px;
 
   display: flex;
   align-items: center;
@@ -18,14 +18,12 @@
   box-sizing: border-box;
   background-color: var(--header-background);
 
-  transition:
-    transform 220ms ease,
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+  transition: transform 220ms ease;
 
   &__container {
     width: min(100%, 1440px);
-    min-height: 96px;
+    min-height: 112px;
+
     margin: 0 auto;
     padding: 12px 72px;
 
@@ -41,17 +39,19 @@
     z-index: 102;
 
     justify-self: start;
-    display: block;
 
+    display: block;
     text-decoration: none;
   }
 
   &__logo {
-    width: 64px;
-    height: auto;
+    width: 72px;
+    height: 72px;
 
     display: block;
     object-fit: contain;
+
+    border-radius: 50%;
   }
 
   &__navigation {
@@ -90,8 +90,8 @@
       height: 2px;
 
       background-color: currentColor;
-      transform: translateX(-50%);
 
+      transform: translateX(-50%);
       transition: width 180ms ease;
     }
 
@@ -152,12 +152,6 @@
         opacity 180ms ease,
         background-color 180ms ease;
     }
-
-    &:focus-visible {
-      border-radius: 4px;
-      outline: 3px solid rgba(255, 255, 255, 0.5);
-      outline-offset: 3px;
-    }
   }
 }
 
@@ -169,7 +163,6 @@
     z-index: 1000;
 
     width: 100%;
-    max-width: none;
   }
 
   .header {
@@ -191,7 +184,6 @@
 
     &__container {
       width: 100%;
-      max-width: none;
       min-height: 76px;
 
       margin: 0;
@@ -204,13 +196,9 @@
       box-sizing: border-box;
     }
 
-    &__brand {
-      position: relative;
-      z-index: 102;
-    }
-
     &__logo {
       width: 52px;
+      height: 52px;
     }
 
     &__language {
@@ -243,7 +231,6 @@
 
       width: 100vw;
       height: 100dvh;
-      max-width: none;
 
       display: flex;
       flex-direction: column;
@@ -283,10 +270,6 @@
       font-weight: 400;
       line-height: 1.2;
 
-      &::after {
-        bottom: -8px;
-      }
-
       &:hover {
         color: var(--primary-color, #f98962);
       }
@@ -320,6 +303,7 @@
 
     &__logo {
       width: 48px;
+      height: 48px;
     }
 
     &__navigation {
