@@ -3,8 +3,7 @@
 }
 
 .skills {
-  --background: #252f35;
-  --circle-background: #2c3941;
+  --background: var(--background-color);
   --accent: #86bee0;
   --text: #f4efe7;
 
@@ -14,7 +13,6 @@
   background-color: var(--background);
   color: var(--text);
   padding: 64px 24px;
-  box-sizing: border-box;
 
   &__container {
     width: min(100%, 1100px);
@@ -22,19 +20,16 @@
   }
 
   &__title {
-    margin: 0 0 72px;
+    margin-bottom: 72px;
     color: var(--accent);
     text-align: center;
-    font-size: clamp(42px, 5vw, 64px);
-    font-weight: 500;
-    line-height: 1;
+    font-size: 56px;
   }
 
   &__content {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
+    display: flex;
     align-items: center;
-    gap: 80px;
+    justify-content: space-between;
   }
 
   &__grid {
@@ -78,11 +73,6 @@
 
 .learning {
   width: 390px;
-  aspect-ratio: 1;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background-color: var(--circle-background);
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -92,9 +82,14 @@
   text-align: center;
 
   &__eyebrow {
-    margin: 0 0 22px;
+    margin-bottom: 22px;
     font-size: 18px;
     font-weight: 600;
+  }
+
+  &__shape {
+    position: absolute;
+    z-index: 1;
   }
 
   &__technologies {
@@ -126,7 +121,7 @@
   }
 
   span {
-    font-size: 13px;
+    font-size: 16px;
   }
 }
 
