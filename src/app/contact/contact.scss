@@ -3,14 +3,13 @@
 }
 
 .contact {
-  --background: #252f35;
-  --accent: #88c2e4;
-  --text: #f3efe8;
+  --background: var(--background-color);
+  --accent: var(--primary-color);
+  --text: var(--secondary-color);
   --muted-text: #b8bec1;
-  --error: #ff7c7c;
+  --error: var(--error-color);
 
   min-height: 100vh;
-  box-sizing: border-box;
   padding: 64px 32px 80px;
 
   background-color: var(--background);
@@ -33,7 +32,7 @@
     margin: 0;
     color: var(--accent);
     text-align: center;
-    font-size: clamp(44px, 5vw, 64px);
+    font-size: 20px;
     font-weight: 500;
     line-height: 1;
   }
@@ -50,8 +49,7 @@
     justify-content: center;
 
     padding: 0;
-    border: 1.5px solid var(--accent);
-    border-radius: 999px;
+    border: none;
 
     background-color: transparent;
     cursor: pointer;
@@ -63,8 +61,6 @@
     img {
       width: 22px;
       height: 46px;
-      display: block;
-      object-fit: contain;
     }
 
     &:hover {

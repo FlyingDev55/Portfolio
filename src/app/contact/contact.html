@@ -9,7 +9,7 @@
         aria-label="Scroll to top"
         (click)="scrollToTop()"
       >
-        <img src="assets/contact/arrow-up.svg" alt="" aria-hidden="true" />
+        <img src="assets/contact/arrowup.svg" alt="" aria-hidden="true" />
       </button>
     </div>
 
@@ -24,7 +24,7 @@
         <a class="contact-detail" href="mailto:fohrer.developer@gmail.com">
           <img
             class="contact-detail__icon"
-            src="assets/contact/email.svg"
+            src="assets/contact/email.png"
             alt=""
             aria-hidden="true"
           />
@@ -35,7 +35,7 @@
         <a class="contact-detail" href="tel:+49156 792 39 729">
           <img
             class="contact-detail__icon"
-            src="assets/contact/phone.svg"
+            src="assets/contact/tel.png"
             alt=""
             aria-hidden="true"
           />
@@ -45,60 +45,25 @@
       </address>
     </div>
 
-    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+    <form class="contact-form">
       <div class="contact-form__row">
         <div class="form-field">
           <label for="contact-name"> Your name </label>
 
-          <input
-            id="contact-name"
-            type="text"
-            formControlName="name"
-            autocomplete="name"
-            [class.form-field__control--invalid]="
-              nameControl.invalid && (nameControl.touched || isSubmitted)
-            "
-          />
-
-          @if (nameControl.invalid && (nameControl.touched || isSubmitted)) {
-            <p class="form-field__error">Please enter your name.</p>
-          }
+          <input id="contact-name" type="text" formControlName="name" autocomplete="name" />
         </div>
 
         <div class="form-field">
           <label for="contact-email"> Your Email </label>
 
-          <input
-            id="contact-email"
-            type="email"
-            formControlName="email"
-            autocomplete="email"
-            [class.form-field__control--invalid]="
-              emailControl.invalid && (emailControl.touched || isSubmitted)
-            "
-          />
-
-          @if (emailControl.invalid && (emailControl.touched || isSubmitted)) {
-            <p class="form-field__error">Please enter a valid email address.</p>
-          }
+          <input id="contact-email" type="email" formControlName="email" autocomplete="email" />
         </div>
       </div>
 
       <div class="form-field">
         <label for="contact-message"> Your Message </label>
 
-        <textarea
-          id="contact-message"
-          formControlName="message"
-          rows="6"
-          [class.form-field__control--invalid]="
-            messageControl.invalid && (messageControl.touched || isSubmitted)
-          "
-        ></textarea>
-
-        @if (messageControl.invalid && (messageControl.touched || isSubmitted)) {
-          <p class="form-field__error">Please enter a message with at least 10 characters.</p>
-        }
+        <textarea id="contact-message" formControlName="message" rows="6"></textarea>
       </div>
 
       <div class="contact-form__footer">
@@ -114,15 +79,9 @@
               and agree to the processing of my data as outlined.
             </span>
           </label>
-
-          @if (privacyControl.invalid && (privacyControl.touched || isSubmitted)) {
-            <p class="privacy__error">Please accept the privacy policy.</p>
-          }
         </div>
 
-        <button class="contact-form__submit" type="submit" [disabled]="contactForm.invalid">
-          Send
-        </button>
+        <button class="contact-form__submit" type="submit">Send</button>
       </div>
     </form>
   </div>

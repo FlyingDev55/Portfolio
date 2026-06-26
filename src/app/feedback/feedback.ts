@@ -19,21 +19,21 @@ export class Feedback {
       name: 'Sahra Mueller',
       project: 'DA Bubble',
       quote:
-        'Claudia had to develop, format and deliver content in collaboration with the team members. She is a reliable and friendly person.',
+        'Sahin had to develop, format and deliver content in collaboration with the team members. He is a reliable and friendly person.',
       linkedInUrl: 'https://www.linkedin.com/',
     },
     {
       name: 'James Rugman',
       project: 'Join',
       quote:
-        'Claudia is a reliable and friendly person. Works in a structured way and writes clear code. I recommend her as a colleague.',
+        'Sahin is a reliable and friendly person. Works in a structured way and writes clear code. I recommend him as a colleague.',
       linkedInUrl: 'https://www.linkedin.com/',
     },
     {
       name: 'Evelyn Marx',
-      project: 'Sharkie',
+      project: 'El Pollo Loco',
       quote:
-        'She is a trustworthy teamplayer and can cope with the stress of deadlines. Structured work and clear code.',
+        'He is a trustworthy teamplayer and can cope with the stress of deadlines. Structured work and clear code.',
       linkedInUrl: 'https://www.linkedin.com/',
     },
   ];

@@ -27,59 +27,60 @@ export class Projects {
       groupExperience:
         'The project was developed as a team. I worked on components, authentication, messaging functionality and the connection between the frontend and backend.',
 
-      image: 'assets/projects/da-bubble.png',
+      image: 'assets/project/bubbleproject.png',
 
       technologies: [
         {
           name: 'Angular',
-          icon: 'assets/projects/technologies/angular.svg',
+          icon: 'assets/skills/angular.svg',
         },
         {
           name: 'TypeScript',
-          icon: 'assets/projects/technologies/typescript.svg',
+          icon: 'assets/skills/typescript.svg',
         },
         {
           name: 'Firebase',
-          icon: 'assets/projects/technologies/firebase.svg',
+          icon: 'assets/skills/firebase.svg',
         },
       ],
 
       liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com/example/da-bubble',
+      githubUrl: 'https://example.com',
     },
     {
       id: 2,
-      tabTitle: 'Sharkie',
-      title: 'Sharkie',
+      tabTitle: 'El Pollo Loco',
+      title: 'El Pollo Loco',
       duration: '4 weeks',
 
-      description: 'Sharkie is a 2D browser game created with object-oriented JavaScript.',
+      description:
+        'A simple Jump-and-Run game based on an object-orioented approach. Help Pepe to beat the chickens and their bigboss Megachicken.',
 
       workProcess:
         'The game was divided into reusable classes for characters, enemies, objects and animations.',
 
       groupExperience:
-        'This project was developed independently with a focus on object-oriented programming.',
+        'As someone who is always trying to learn new technologies, I developed this game on my own. I learned a lot about object-oriented programming and game development.',
 
-      image: 'assets/projects/sharkie.png',
+      image: 'assets/project/el_pollo_loco.png',
 
       technologies: [
         {
           name: 'JavaScript',
-          icon: 'assets/projects/technologies/javascript.svg',
+          icon: 'assets/skills/javascript.svg',
         },
         {
           name: 'HTML',
-          icon: 'assets/projects/technologies/html.svg',
+          icon: 'assets/skills/html.svg',
         },
         {
           name: 'CSS',
-          icon: 'assets/projects/technologies/css.svg',
+          icon: 'assets/skills/css.svg',
         },
       ],
 
       liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com/example/sharkie',
+      githubUrl: 'https://example.com',
     },
     {
       id: 3,
@@ -95,25 +96,25 @@ export class Projects {
       groupExperience:
         'The application was developed in a team. Responsibilities were divided into clearly defined feature areas.',
 
-      image: 'assets/projects/join.png',
+      image: 'assets/project/join.png',
 
       technologies: [
         {
           name: 'Angular',
-          icon: 'assets/projects/technologies/angular.svg',
+          icon: 'assets/skills/angular.svg',
         },
         {
           name: 'TypeScript',
-          icon: 'assets/projects/technologies/typescript.svg',
+          icon: 'assets/skills/typescript.svg',
         },
         {
           name: 'Firebase',
-          icon: 'assets/projects/technologies/firebase.svg',
+          icon: 'assets/skills/firebase.svg',
         },
       ],
 
       liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com/example/join',
+      githubUrl: 'https://example.com',
     },
     {
       id: 4,
@@ -129,16 +130,16 @@ export class Projects {
 
       groupExperience: 'New features, technologies and improvements are continuously added.',
 
-      image: 'assets/projects/ongoing-project.png',
+      image: 'assets/project/commingsoon.png',
 
       technologies: [
         {
           name: '.NET',
-          icon: 'assets/projects/technologies/dotnet.svg',
+          icon: 'assets/skills/dotnet.svg',
         },
         {
           name: 'Angular',
-          icon: 'assets/projects/technologies/angular.svg',
+          icon: 'assets/skills/angular.svg',
         },
       ],
     },

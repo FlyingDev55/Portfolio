@@ -3,8 +3,8 @@
 }
 
 .projects {
-  --background: #252f35;
-  --panel-background: #2d3a42;
+  --background: var(--background-color);
+  --panel-background: var(--inactive-color);
   --tab-background: #303d45;
   --accent: #89c3e5;
   --text: #f3efe8;
