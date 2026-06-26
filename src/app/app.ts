@@ -11,7 +11,7 @@ import { Footer } from './footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Hero, Me, Skills, Projects, Feedback, Contact, Footer],
+  imports: [RouterOutlet, Hero, Me, Skills, Projects, Feedback, Contact, Footer, Header],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
