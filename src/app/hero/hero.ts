@@ -8,4 +8,13 @@ import { Socialmedia } from '../socialmedia/socialmedia';
   templateUrl: './hero.html',
   styleUrl: './hero.scss',
 })
-export class Hero {}
+export class Hero {
+  scrollToSection(sectionId: string): void {
+    const section = document.getElementById(sectionId);
+
+    section?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }
+}

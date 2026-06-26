@@ -1,12 +1,14 @@
 <article class="hero">
-  <main>
+  <main class="hero__main">
     <app-socialmedia class="social-media" direction="vertical"></app-socialmedia>
+
     <div class="portrait">
       <svg
+        class="portrait__shape"
         viewBox="0 0 312 326"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        class="portrait__shape"
+        aria-hidden="true"
       >
         <path
           d="M308.774 175.92C294.94 266.751 246.132 326 143.555 326C31.0601 326 0 254.026 0 181.662C0 91.6137 64.2083 -8.09195 188.449 0.52135C275.626 13.5719 322.607 85.0884 308.774 175.92Z"
@@ -19,28 +21,39 @@
 
     <div class="portrait-description">
       <h1 class="portrait-description__title">Sahin Varol</h1>
-      <p class="portrait-description__subtitle">.Net Fullstack Developer</p>
-      <svg
-        width="30"
-        height="60"
-        viewBox="0 0 30 60"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
+
+      <p class="portrait-description__subtitle">.NET Fullstack Developer</p>
+
+      <button
+        class="portrait-description__scroll-button"
+        type="button"
+        aria-label="Zum nächsten Abschnitt scrollen"
+        (click)="scrollToSection('why-me')"
       >
-        <rect
-          x="29.5"
-          y="59.5"
-          width="29"
-          height="59"
-          rx="14.5"
-          transform="rotate(-180 29.5 59.5)"
-          stroke="#89BCD9"
-        />
-        <path
-          d="M15.5928 43.6431L20.8495 39.425C21.2031 39.1412 21.7064 39.1412 22.06 39.425C22.5425 39.8121 22.5425 40.5464 22.06 40.9335L15.1259 46.4978C14.7602 46.7912 14.2398 46.7912 13.8741 46.4978L6.93999 40.9335C6.45754 40.5464 6.45754 39.8121 6.93999 39.425C7.29361 39.1412 7.7969 39.1412 8.15052 39.425L13.4072 43.6431L13.4072 14C13.4072 13.4477 13.8549 13 14.4072 13H14.5928C15.1451 13 15.5928 13.4477 15.5928 14L15.5928 43.6431Z"
-          fill="#89BCD9"
-        />
-      </svg>
+        <svg
+          width="30"
+          height="60"
+          viewBox="0 0 30 60"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <rect
+            x="29.5"
+            y="59.5"
+            width="29"
+            height="59"
+            rx="14.5"
+            transform="rotate(-180 29.5 59.5)"
+            stroke="currentColor"
+          />
+
+          <path
+            d="M15.5928 43.6431L20.8495 39.425C21.2031 39.1412 21.7064 39.1412 22.06 39.425C22.5425 39.8121 22.5425 40.5464 22.06 40.9335L15.1259 46.4978C14.7602 46.7912 14.2398 46.7912 13.8741 46.4978L6.93999 40.9335C6.45754 40.5464 6.45754 39.8121 6.93999 39.425C7.29361 39.1412 7.7969 39.1412 8.15052 39.425L13.4072 43.6431L13.4072 14C13.4072 13.4477 13.8549 13 14.4072 13H14.5928C15.1451 13 15.5928 13.4477 15.5928 14L15.5928 43.6431Z"
+            fill="currentColor"
+          />
+        </svg>
+      </button>
     </div>
   </main>
 

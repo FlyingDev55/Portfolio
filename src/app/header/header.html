@@ -1,27 +1,37 @@
-<header class="app-header">
-  <div class="container header-inner">
-    <div class="brand">
-      <img src="../assets/hero/logo.png" alt="Logo" class="brand-logo" />
-      <div class="brand-text">
-        <div class="brand-name">S.Varol</div>
-        <div class="brand-role">developer</div>
-      </div>
-    </div>
+<header class="header">
+  <div class="header__container">
+    <a class="header__brand" href="#home" aria-label="Zur Startseite" (click)="closeMenu()">
+      <img class="header__logo" src="assets/header/logo.svg" alt="Sahin Varol Developer" />
+    </a>
 
-    <nav class="main-nav" aria-label="Hauptnavigation">
-      <ul>
-        <li><a href="#why">Why me</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
+    <nav
+      class="header__navigation"
+      [class.header__navigation--open]="menuOpen"
+      aria-label="Hauptnavigation"
+    >
+      <a class="header__link" href="#why-me" (click)="closeMenu()"> Why me </a>
+
+      <a class="header__link" href="#skills" (click)="closeMenu()"> Skills </a>
+
+      <a class="header__link" href="#projects" (click)="closeMenu()"> Projects </a>
+
+      <a class="header__link" href="#contact" (click)="closeMenu()"> Contact </a>
+
+      <app-language-switch class="header__language header__language--mobile"></app-language-switch>
     </nav>
 
-    <div class="meta">
-      <div class="lang-toggle" aria-hidden="false">
-        <button class="lang active">DE</button>
-        <button class="lang">EN</button>
-      </div>
-    </div>
+    <app-language-switch class="header__language header__language--desktop"></app-language-switch>
+
+    <button
+      class="header__menu-button"
+      type="button"
+      [attr.aria-expanded]="menuOpen"
+      [attr.aria-label]="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>

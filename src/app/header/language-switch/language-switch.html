@@ -1,0 +1,21 @@
+<div class="language-switch" role="group" aria-label="Sprache auswählen">
+  <button
+    class="language-switch__button"
+    type="button"
+    [class.language-switch__button--active]="activeLanguage === 'de'"
+    [attr.aria-pressed]="activeLanguage === 'de'"
+    (click)="setLanguage('de')"
+  >
+    DE
+  </button>
+
+  <button
+    class="language-switch__button"
+    type="button"
+    [class.language-switch__button--active]="activeLanguage === 'en'"
+    [attr.aria-pressed]="activeLanguage === 'en'"
+    (click)="setLanguage('en')"
+  >
+    EN
+  </button>
+</div>
