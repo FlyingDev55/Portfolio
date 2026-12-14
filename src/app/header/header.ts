@@ -1,10 +1,11 @@
 import { Component, HostListener } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LanguageSwitch } from './language-switch/language-switch';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [LanguageSwitch],
+  imports: [LanguageSwitch, RouterLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
 })

@@ -1,7 +1,10 @@
 <footer class="footer">
   <div class="footer__container">
     <div class="footer__legal">
-      <a class="footer__legal-link" routerLink="/legal-notice"> Legal notice </a>
+      <nav class="footer__legal-links" aria-label="Rechtliches">
+        <a class="footer__legal-link" routerLink="/legal-notice">Impressum</a>
+        <a class="footer__legal-link" routerLink="/privacy-policy">Datenschutz</a>
+      </nav>
 
       <p class="footer__copyright">© Sahin Varol {{ currentYear }}</p>
     </div>

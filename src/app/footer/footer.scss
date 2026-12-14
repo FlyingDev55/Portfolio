@@ -36,6 +36,12 @@
     gap: 10px;
   }
 
+  &__legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+
   &__legal-link {
     color: inherit;
     font-size: 16px;

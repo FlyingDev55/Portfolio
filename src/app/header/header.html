@@ -1,6 +1,6 @@
 <header class="header" [class.header--hidden]="!headerVisible">
   <div class="header__container">
-    <a class="header__brand" href="#home" aria-label="Zur Startseite" (click)="closeMenu()">
+    <a class="header__brand" routerLink="/" aria-label="Zur Startseite" (click)="closeMenu()">
       <img class="header__logo" src="assets/logo_new.svg" alt="Sahin Varol Developer" />
     </a>
 
@@ -9,13 +9,15 @@
       [class.header__navigation--open]="menuOpen"
       aria-label="Hauptnavigation"
     >
-      <a class="header__link" href="#why-me" (click)="closeMenu()"> Why me </a>
+      <a class="header__link" routerLink="/" fragment="why-me" (click)="closeMenu()"> Why me </a>
 
-      <a class="header__link" href="#skills" (click)="closeMenu()"> Skills </a>
+      <a class="header__link" routerLink="/" fragment="skills" (click)="closeMenu()"> Skills </a>
 
-      <a class="header__link" href="#projects" (click)="closeMenu()"> Projects </a>
+      <a class="header__link" routerLink="/" fragment="projects" (click)="closeMenu()">
+        Projects
+      </a>
 
-      <a class="header__link" href="#contact" (click)="closeMenu()"> Contact </a>
+      <a class="header__link" routerLink="/" fragment="contact" (click)="closeMenu()"> Contact </a>
 
       <app-language-switch class="header__language header__language--mobile"></app-language-switch>
     </nav>
