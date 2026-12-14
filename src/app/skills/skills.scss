@@ -4,15 +4,14 @@
 
 .skills {
   --background: var(--background-color);
-  --accent: #86bee0;
-  --text: #f4efe7;
+  --accent: var(--primary-color);
+  --text: var(--secondary-color);
 
-  min-height: 100vh;
   display: flex;
   align-items: center;
   background-color: var(--background);
   color: var(--text);
-  padding: 64px 24px;
+  padding: 52px 24px;
 
   &__container {
     width: min(100%, 1100px);
@@ -20,10 +19,11 @@
   }
 
   &__title {
-    margin-bottom: 72px;
+    margin-bottom: 80px;
     color: var(--accent);
     text-align: center;
-    font-size: 56px;
+    font-size: clamp(44px, 5vw, 60px);
+    line-height: 1.2;
   }
 
   &__content {

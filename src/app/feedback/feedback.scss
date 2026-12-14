@@ -7,10 +7,9 @@
   --accent: var(--primary-color);
   --text: var(--secondary-color);
 
-  min-height: 650px;
   display: flex;
   align-items: center;
-  padding: 72px 32px;
+  padding: 52px 32px;
   color: var(--text);
 
   &__container {

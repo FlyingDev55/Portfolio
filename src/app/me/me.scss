@@ -1,9 +1,8 @@
 .why-me {
-  min-height: 520px;
   display: flex;
   align-items: center;
   box-sizing: border-box;
-  padding: 72px 24px;
+  padding: 104px 24px 52px;
   color: var(--secondary-color);
 
   &__container {
@@ -12,12 +11,11 @@
   }
 
   &__title {
-    margin: 0 0 64px;
+    margin: 0 0 80px;
     text-align: center;
     color: var(--primary-color);
-    font-size: clamp(44px, 5vw, 64px);
-    font-weight: 500;
-    line-height: 1;
+    font-size: clamp(44px, 5vw, 60px);
+    line-height: 1.2;
   }
 
   &__content {
@@ -37,7 +35,7 @@
     max-width: 410px;
     margin: 0 0 24px;
     font-size: 18px;
-    line-height: 1.35;
+    line-height: 1.2;
   }
 
   &__button {
@@ -55,7 +53,7 @@
 
     color: var(--primary-color);
     text-decoration: none;
-    font-size: 17px;
+    font-size: 18px;
 
     background-color: transparent;
     transition:

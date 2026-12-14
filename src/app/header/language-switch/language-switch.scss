@@ -16,7 +16,7 @@
     border-radius: 999px;
 
     background-color: transparent;
-    color: #344955;
+    color: var(--background-color);
 
     font: inherit;
     font-size: 16px;
@@ -60,8 +60,8 @@
       font-size: 18px;
 
       &--active {
-        background-color: var(--primary-color, #89bcd9);
-        color: #263238;
+        background-color: var(--primary-color);
+        color: var(--background-color);
       }
     }
   }

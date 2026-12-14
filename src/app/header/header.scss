@@ -7,10 +7,10 @@
   --header-background: var(--primary-color);
   --header-text: var(--background-color);
   --header-hover: #ffffff;
-  --mobile-header-background: rgba(3, 44, 60, 0.94);
+  --mobile-header-background: rgba(38, 46, 52, 0.94);
 
   width: 100%;
-  min-height: 112px;
+  min-height: 104px;
 
   display: flex;
   align-items: center;
@@ -20,7 +20,7 @@
 
   &__container {
     width: min(100%, 1440px);
-    min-height: 112px;
+    min-height: 104px;
 
     margin: 0 auto;
     padding: 12px 72px;
@@ -68,8 +68,8 @@
     color: var(--header-text);
     text-decoration: none;
 
-    font-size: 22px;
-    font-weight: 500;
+    font-size: 18px;
+    font-weight: 400;
     line-height: 1;
     white-space: nowrap;
 
@@ -218,7 +218,7 @@
       flex-shrink: 0;
 
       span {
-        background-color: var(--secondary-color, #89bcd9);
+        background-color: var(--secondary-color);
       }
     }
 
@@ -239,7 +239,7 @@
       padding: 96px 24px 40px;
 
       box-sizing: border-box;
-      background-color: #032c3c;
+      background-color: var(--background-color);
 
       opacity: 0;
       visibility: hidden;
@@ -269,7 +269,7 @@
       line-height: 1.2;
 
       &:hover {
-        color: var(--primary-color, #f98962);
+        color: var(--primary-color);
       }
     }
 

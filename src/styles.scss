@@ -1,12 +1,30 @@
+@font-face {
+  font-family: 'Josefin Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/assets/fonts/josefin-sans-latin-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Anta';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/anta-regular-latin.woff2') format('woff2');
+}
+
 :root {
-  --background-color: #042639;
-  //--background-color: #0a383f;
-  //--background-color: #262e34;
+  --background-color: #262e34;
+  --surface-color: #2e3841;
   --primary-color: #89bcd9;
   --secondary-color: #f8f5ec;
   --inactive-color: #bfc1c3;
   --error-color: #e44c36;
   --done-color: #97e163;
+
+  --font-body: 'Josefin Sans', Arial, sans-serif;
+  --font-heading: 'Anta', 'Josefin Sans', Arial, sans-serif;
 }
 
 * {
@@ -18,6 +36,22 @@
 body {
   background-color: var(--background-color);
   color: var(--secondary-color);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 .container {

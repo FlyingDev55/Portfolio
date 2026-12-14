@@ -3,11 +3,11 @@
 }
 
 .footer {
-  --footer-background: #88c2e4;
-  --footer-text: #344955;
+  --footer-background: var(--primary-color);
+  --footer-text: var(--background-color);
 
   width: 100%;
-  min-height: 170px;
+  min-height: 214px;
   box-sizing: border-box;
 
   display: flex;

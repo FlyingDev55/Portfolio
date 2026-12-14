@@ -3,9 +3,9 @@
 }
 
 .project {
-  --accent: #89c3e5;
-  --text: #f3efe8;
-  --background: #2d3a42;
+  --accent: var(--primary-color);
+  --text: var(--secondary-color);
+  --background: var(--surface-color);
 
   background-color: var(--background);
   color: var(--text);
@@ -67,7 +67,7 @@
 
     color: var(--accent);
     text-decoration: none;
-    font-size: 17px;
+    font-size: 18px;
 
     transition:
       background-color 180ms ease,
@@ -79,13 +79,13 @@
     }
 
     &:focus-visible {
-      outline: 3px solid rgba(137, 195, 229, 0.4);
+      outline: 3px solid rgba(137, 188, 217, 0.4);
       outline-offset: 4px;
     }
 
     &--primary {
       background-color: var(--accent);
-      color: #253039;
+      color: var(--background-color);
 
       &:hover {
         background-color: transparent;
@@ -98,7 +98,7 @@
 
       &:hover {
         background-color: var(--accent);
-        color: #253039;
+        color: var(--background-color);
       }
     }
   }
@@ -179,7 +179,7 @@
     padding: 4px 8px;
     border-radius: 6px;
 
-    background-color: #20292f;
+    background-color: var(--background-color);
     color: var(--text);
 
     font-size: 12px;

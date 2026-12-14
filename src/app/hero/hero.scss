@@ -9,7 +9,7 @@
   position: relative;
 
   width: 100%;
-  height: calc(100svh - 112px);
+  height: calc(100svh - 104px);
   min-height: 650px;
 
   overflow: hidden;
@@ -85,9 +85,9 @@
   &__title {
     margin: 0;
 
-    font-size: clamp(64px, 6vw, 96px);
-    font-weight: 700;
-    line-height: 1;
+    font-size: clamp(64px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.2;
   }
 
   &__subtitle {

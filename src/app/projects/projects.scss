@@ -4,29 +4,28 @@
 
 .projects {
   --background: var(--background-color);
-  --panel-background: var(--inactive-color);
-  --tab-background: #303d45;
-  --accent: #89c3e5;
-  --text: #f3efe8;
+  --panel-background: var(--surface-color);
+  --tab-background: var(--surface-color);
+  --accent: var(--primary-color);
+  --text: var(--secondary-color);
 
-  min-height: 100vh;
+  padding-bottom: 52px;
   background-color: var(--background);
   color: var(--text);
 
   &__container {
     width: min(100%, 1180px);
     margin: 0 auto;
-    padding: 24px 32px 0;
+    padding: 52px 32px 0;
     box-sizing: border-box;
   }
 
   &__title {
-    margin: 0 0 72px;
+    margin: 0 0 80px;
     text-align: center;
     color: var(--accent);
-    font-size: clamp(44px, 5vw, 64px);
-    font-weight: 500;
-    line-height: 1;
+    font-size: clamp(44px, 5vw, 60px);
+    line-height: 1.2;
   }
 
   &__tabs {
@@ -60,11 +59,11 @@
       color 180ms ease;
 
     &:hover {
-      background-color: rgba(137, 195, 229, 0.08);
+      background-color: rgba(137, 188, 217, 0.08);
     }
 
     &:focus-visible {
-      outline: 3px solid rgba(137, 195, 229, 0.45);
+      outline: 3px solid rgba(137, 188, 217, 0.45);
       outline-offset: -4px;
     }
 
