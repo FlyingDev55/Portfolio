@@ -1,0 +1,12 @@
+# Angular-Routing: Alle Anfragen, die keine echte Datei oder kein Ordner sind,
+# an die index.html weiterleiten. So funktionieren Deep-Links wie /legal-notice auch beim Neuladen.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>
