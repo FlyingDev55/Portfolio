@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Header } from '../header/header';
+import { LanguageService } from '../services/language-service';
 
 @Component({
   selector: 'app-legal',
@@ -8,4 +9,6 @@ import { Header } from '../header/header';
   templateUrl: './legal.html',
   styleUrl: './legal.scss',
 })
-export class Legal {}
+export class Legal {
+  protected readonly lang = inject(LanguageService);
+}

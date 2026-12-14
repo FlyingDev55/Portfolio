@@ -1,23 +1,24 @@
 <header class="header" [class.header--hidden]="!headerVisible">
   <div class="header__container">
-    <a class="header__brand" routerLink="/" aria-label="Zur Startseite" (click)="closeMenu()">
+    <a
+      class="header__brand"
+      routerLink="/"
+      [attr.aria-label]="lang.t('nav.home')"
+      (click)="closeMenu()"
+    >
       <img class="header__logo" src="assets/logo_new.svg" alt="Sahin Varol Developer" />
     </a>
 
     <nav
       class="header__navigation"
       [class.header__navigation--open]="menuOpen"
-      aria-label="Hauptnavigation"
+      [attr.aria-label]="lang.t('nav.label')"
     >
-      <a class="header__link" routerLink="/" fragment="why-me" (click)="closeMenu()"> Why me </a>
-
-      <a class="header__link" routerLink="/" fragment="skills" (click)="closeMenu()"> Skills </a>
-
-      <a class="header__link" routerLink="/" fragment="projects" (click)="closeMenu()">
-        Projects
-      </a>
-
-      <a class="header__link" routerLink="/" fragment="contact" (click)="closeMenu()"> Contact </a>
+      @for (link of links; track link.fragment) {
+        <a class="header__link" routerLink="/" [fragment]="link.fragment" (click)="closeMenu()">
+          {{ lang.t(link.label) }}
+        </a>
+      }
 
       <app-language-switch class="header__language header__language--mobile"></app-language-switch>
     </nav>
@@ -28,7 +29,7 @@
       class="header__menu-button"
       type="button"
       [attr.aria-expanded]="menuOpen"
-      [attr.aria-label]="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
+      [attr.aria-label]="menuOpen ? lang.t('nav.closeMenu') : lang.t('nav.openMenu')"
       (click)="toggleMenu()"
     >
       <span></span>

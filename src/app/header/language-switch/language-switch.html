@@ -1,9 +1,9 @@
-<div class="language-switch" role="group" aria-label="Sprache auswählen">
+<div class="language-switch" role="group" [attr.aria-label]="languageService.t('language.label')">
   <button
     class="language-switch__button"
     type="button"
-    [class.language-switch__button--active]="activeLanguage === 'de'"
-    [attr.aria-pressed]="activeLanguage === 'de'"
+    [class.language-switch__button--active]="languageService.language() === 'de'"
+    [attr.aria-pressed]="languageService.language() === 'de'"
     (click)="setLanguage('de')"
   >
     DE
@@ -12,8 +12,8 @@
   <button
     class="language-switch__button"
     type="button"
-    [class.language-switch__button--active]="activeLanguage === 'en'"
-    [attr.aria-pressed]="activeLanguage === 'en'"
+    [class.language-switch__button--active]="languageService.language() === 'en'"
+    [attr.aria-pressed]="languageService.language() === 'en'"
     (click)="setLanguage('en')"
   >
     EN

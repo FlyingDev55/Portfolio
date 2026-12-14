@@ -1,5 +1,5 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-export type Language = 'de' | 'en';
+import { Component, inject } from '@angular/core';
+import { Language, LanguageService } from '../../services/language-service';
 
 @Component({
   selector: 'app-language-switch',
@@ -8,16 +8,9 @@ export type Language = 'de' | 'en';
   styleUrl: './language-switch.scss',
 })
 export class LanguageSwitch {
-  activeLanguage: Language = 'de';
-
-  @Output() languageChange = new EventEmitter<Language>();
+  protected readonly languageService = inject(LanguageService);
 
   setLanguage(language: Language): void {
-    if (this.activeLanguage === language) {
-      return;
-    }
-
-    this.activeLanguage = language;
-    this.languageChange.emit(language);
+    this.languageService.setLanguage(language);
   }
 }

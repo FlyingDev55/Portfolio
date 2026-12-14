@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Header } from '../header/header';
+import { LanguageService } from '../services/language-service';
 
 @Component({
   selector: 'app-privacy',
@@ -8,4 +9,6 @@ import { Header } from '../header/header';
   templateUrl: './privacy.html',
   styleUrl: '../legal/legal.scss',
 })
-export class Privacy {}
+export class Privacy {
+  protected readonly lang = inject(LanguageService);
+}

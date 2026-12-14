@@ -1,8 +1,8 @@
 <section class="projects" id="projects">
   <div class="projects__container">
-    <h2 class="projects__title">My Projects</h2>
+    <h2 class="projects__title">{{ lang.t('projects.title') }}</h2>
 
-    <div class="projects__tabs" role="tablist" aria-label="Projects">
+    <div class="projects__tabs" role="tablist" [attr.aria-label]="lang.t('projects.tabsLabel')">
       @for (project of projects; track project.id; let index = $index) {
         <button
           class="projects__tab"
@@ -13,7 +13,7 @@
           [attr.aria-controls]="'project-panel-' + project.id"
           (click)="selectProject(index)"
         >
-          {{ index + 1 }}. {{ project.tabTitle }}
+          {{ index + 1 }}. {{ lang.pick(project.title) }}
         </button>
       }
     </div>

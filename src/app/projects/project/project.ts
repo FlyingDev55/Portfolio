@@ -1,5 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { ProjectData } from '../projectdata.model';
+import { LanguageService } from '../../services/language-service';
 
 @Component({
   selector: 'app-project',
@@ -8,5 +9,7 @@ import { ProjectData } from '../projectdata.model';
   styleUrl: './project.scss',
 })
 export class Project {
+  protected readonly lang = inject(LanguageService);
+
   @Input({ required: true }) project!: ProjectData;
 }

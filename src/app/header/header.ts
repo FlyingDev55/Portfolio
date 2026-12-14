@@ -1,6 +1,8 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageSwitch } from './language-switch/language-switch';
+import { LanguageService } from '../services/language-service';
+import { TranslationKey } from '../i18n/translations';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +12,15 @@ import { LanguageSwitch } from './language-switch/language-switch';
   styleUrl: './header.scss',
 })
 export class Header {
+  protected readonly lang = inject(LanguageService);
+
+  protected readonly links: { fragment: string; label: TranslationKey }[] = [
+    { fragment: 'why-me', label: 'nav.whyMe' },
+    { fragment: 'skills', label: 'nav.skills' },
+    { fragment: 'projects', label: 'nav.projects' },
+    { fragment: 'contact', label: 'nav.contact' },
+  ];
+
   menuOpen = false;
   headerVisible = true;
 

@@ -23,12 +23,12 @@
       <img src="assets/logo_new.svg" alt="Sahin Varol" width="70" height="70" />
       <h1 class="portrait-description__title">Sahin Varol</h1>
 
-      <p class="portrait-description__subtitle">.NET Fullstack Developer</p>
+      <p class="portrait-description__subtitle">{{ lang.t('hero.subtitle') }}</p>
 
       <button
         class="portrait-description__scroll-button"
         type="button"
-        aria-label="Zum nächsten Abschnitt scrollen"
+        [attr.aria-label]="lang.t('hero.scrollDown')"
         (click)="scrollToSection('why-me')"
       >
         <svg

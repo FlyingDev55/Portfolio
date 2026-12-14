@@ -1,16 +1,23 @@
 <footer class="footer">
   <div class="footer__container">
     <div class="footer__legal">
-      <nav class="footer__legal-links" aria-label="Rechtliches">
-        <a class="footer__legal-link" routerLink="/legal-notice">Impressum</a>
-        <a class="footer__legal-link" routerLink="/privacy-policy">Datenschutz</a>
+      <nav
+        class="footer__legal-links"
+        [attr.aria-label]="lang.t('footer.legalNotice') + ' / ' + lang.t('footer.privacy')"
+      >
+        <a class="footer__legal-link" routerLink="/legal-notice">{{
+          lang.t('footer.legalNotice')
+        }}</a>
+        <a class="footer__legal-link" routerLink="/privacy-policy">{{
+          lang.t('footer.privacy')
+        }}</a>
       </nav>
 
       <p class="footer__copyright">© Sahin Varol {{ currentYear }}</p>
     </div>
 
-    <a class="footer__brand" routerLink="/" aria-label="Zur Startseite">
-      <img class="footer__logo" src="assets/logo_new.svg" alt="Sahin Varol Developer Logo" />
+    <a class="footer__brand" routerLink="/" [attr.aria-label]="lang.t('nav.home')">
+      <img class="footer__logo" src="assets/logo_new.svg" [alt]="lang.t('footer.logoAlt')" />
     </a>
 
     <app-socialmedia class="footer__socials"></app-socialmedia>

@@ -1,12 +1,13 @@
+import { LocalizedText } from '../services/language-service';
+
 export interface ProjectData {
   id: number;
-  tabTitle: string;
-  title: string;
-  duration: string;
+  title: LocalizedText;
+  duration: LocalizedText;
 
-  description: string;
-  workProcess: string;
-  groupExperience: string;
+  description: LocalizedText;
+  workProcess: LocalizedText;
+  groupExperience: LocalizedText;
 
   image: string;
 

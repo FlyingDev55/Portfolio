@@ -5,13 +5,15 @@
         <div class="project-section__heading">
           <span class="project-section__dot" aria-hidden="true"></span>
 
-          <h3 class="project-section__title">About the project</h3>
+          <h3 class="project-section__title">{{ lang.t('projects.about') }}</h3>
 
-          <span class="project-section__duration"> Duration: {{ project.duration }} </span>
+          <span class="project-section__duration">
+            {{ lang.t('projects.duration') }}: {{ lang.pick(project.duration) }}
+          </span>
         </div>
 
         <p class="project-section__text">
-          {{ project.description }}
+          {{ lang.pick(project.description) }}
         </p>
       </section>
 
@@ -19,11 +21,11 @@
         <div class="project-section__heading">
           <span class="project-section__dot" aria-hidden="true"></span>
 
-          <h3 class="project-section__title">How I have organised my work process</h3>
+          <h3 class="project-section__title">{{ lang.t('projects.workProcess') }}</h3>
         </div>
 
         <p class="project-section__text">
-          {{ project.workProcess }}
+          {{ lang.pick(project.workProcess) }}
         </p>
       </section>
 
@@ -31,23 +33,23 @@
         <div class="project-section__heading">
           <span class="project-section__dot" aria-hidden="true"></span>
 
-          <h3 class="project-section__title">My group work experience</h3>
+          <h3 class="project-section__title">{{ lang.t('projects.groupWork') }}</h3>
         </div>
 
         <p class="project-section__text">
-          {{ project.groupExperience }}
+          {{ lang.pick(project.groupExperience) }}
         </p>
       </section>
     </div>
 
     <div class="project__preview">
       <div class="technologies">
-        <p class="technologies__title">Technologies</p>
+        <p class="technologies__title">{{ lang.t('projects.technologies') }}</p>
 
         <div class="technologies__list">
           @for (technology of project.technologies; track technology.name) {
             <div class="technology">
-              <img class="technology__icon" [src]="technology.icon" [alt]="technology.name" />
+              <img class="technology__icon" [src]="technology.icon" alt="" aria-hidden="true" />
 
               <span class="technology__name">
                 {{ technology.name }}
@@ -60,7 +62,7 @@
       <img
         class="project__image"
         [src]="project.image"
-        [alt]="project.title + ' project preview'"
+        [alt]="lang.pick(project.title) + ' – ' + lang.t('projects.preview')"
       />
 
       <div class="project__links">
@@ -71,7 +73,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Live Test
+            {{ lang.t('projects.liveTest') }}
           </a>
         }
 
@@ -82,7 +84,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub
+            {{ lang.t('projects.github') }}
           </a>
         }
       </div>

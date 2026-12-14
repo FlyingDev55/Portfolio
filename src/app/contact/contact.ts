@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { LanguageService } from '../services/language-service';
+import { TranslationKey } from '../i18n/translations';
 
 type SendStatus = 'idle' | 'sending' | 'success' | 'error';
 type FieldName = 'name' | 'email' | 'message' | 'privacyAccepted';
@@ -9,35 +11,17 @@ type FieldName = 'name' | 'email' | 'message' | 'privacyAccepted';
 /** PHP-Skript auf dem Webserver, das die Nachricht per Mail weiterleitet (siehe public/sendMail.php). */
 const SEND_MAIL_ENDPOINT = 'sendMail.php';
 
-/** Strenger als Validators.email: verlangt eine Domain mit Endung (z. B. name@domain.de). */
+/** Strengeres Muster als Validators.email: verlangt eine Domain mit Endung (z. B. name@domain.de). */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const ERROR_MESSAGES: Record<FieldName, Record<string, string>> = {
-  name: {
-    required: 'Please enter your name.',
-    minlength: 'Your name must be at least 2 characters long.',
-  },
-  email: {
-    required: 'Please enter your email address.',
-    pattern: 'Please enter a valid email address.',
-  },
-  message: {
-    required: 'Please write a message.',
-    minlength: 'Your message must be at least 10 characters long.',
-  },
-  privacyAccepted: {
-    required: 'Please accept the privacy policy.',
-  },
-};
 
 @Component({
   selector: 'app-contact',
-  standalone: true,
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './contact.html',
   styleUrl: './contact.scss',
 })
 export class Contact {
+  protected readonly lang = inject(LanguageService);
   private readonly http = inject(HttpClient);
   private readonly formBuilder = inject(FormBuilder);
 
@@ -61,9 +45,17 @@ export class Contact {
       return null;
     }
 
-    const errorKey = Object.keys(control.errors ?? {})[0];
+    const messages: Record<FieldName, Partial<Record<string, TranslationKey>>> = {
+      name: { required: 'contact.nameRequired', minlength: 'contact.nameMinLength' },
+      email: { required: 'contact.emailRequired', pattern: 'contact.emailInvalid' },
+      message: { required: 'contact.messageRequired', minlength: 'contact.messageMinLength' },
+      privacyAccepted: { required: 'contact.privacyRequired' },
+    };
 
-    return ERROR_MESSAGES[field][errorKey] ?? null;
+    const errorKey = Object.keys(control.errors ?? {})[0];
+    const translationKey = messages[field][errorKey];
+
+    return translationKey ? this.lang.t(translationKey) : null;
   }
 
   onSubmit(): void {
