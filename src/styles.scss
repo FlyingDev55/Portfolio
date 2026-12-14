@@ -26,3 +26,16 @@ body {
   margin: 0 auto;
   padding: 0 16px;
 }
+
+// Browser-Autovervollständigung (Webkit/Chromium) soll das Design nicht überschreiben.
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--secondary-color);
+  caret-color: var(--secondary-color);
+  box-shadow: 0 0 0 1000px var(--background-color) inset;
+  transition: background-color 9999s ease-out 0s;
+}

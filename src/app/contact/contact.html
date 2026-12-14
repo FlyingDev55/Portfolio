@@ -21,7 +21,7 @@
       </p>
 
       <address class="contact__details">
-        <a class="contact-detail" href="mailto:fohrer.developer@gmail.com">
+        <a class="contact-detail" href="mailto:sahin@varol-dev.com">
           <img
             class="contact-detail__icon"
             src="assets/contact/email.png"
@@ -32,7 +32,7 @@
           <span> E-mail: sahin@varol-dev.com </span>
         </a>
 
-        <a class="contact-detail" href="tel:+49156 792 39 729">
+        <a class="contact-detail" href="tel:+4915679239729">
           <img
             class="contact-detail__icon"
             src="assets/contact/tel.png"
@@ -45,33 +45,78 @@
       </address>
     </div>
 
-    <form class="contact-form">
+    <form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="contact-form__row">
         <div class="form-field">
           <label for="contact-name"> Your name </label>
 
-          <input id="contact-name" type="text" formControlName="name" autocomplete="name" />
+          <input
+            id="contact-name"
+            type="text"
+            formControlName="name"
+            autocomplete="name"
+            [class.form-field__control--invalid]="errorFor('name')"
+            [attr.aria-invalid]="!!errorFor('name')"
+            aria-describedby="contact-name-error"
+          />
+
+          <p class="form-field__error" id="contact-name-error" aria-live="polite">
+            {{ errorFor('name') }}
+          </p>
         </div>
 
         <div class="form-field">
           <label for="contact-email"> Your Email </label>
 
-          <input id="contact-email" type="email" formControlName="email" autocomplete="email" />
+          <input
+            id="contact-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            [class.form-field__control--invalid]="errorFor('email')"
+            [attr.aria-invalid]="!!errorFor('email')"
+            aria-describedby="contact-email-error"
+          />
+
+          <p class="form-field__error" id="contact-email-error" aria-live="polite">
+            {{ errorFor('email') }}
+          </p>
         </div>
       </div>
 
       <div class="form-field">
         <label for="contact-message"> Your Message </label>
 
-        <textarea id="contact-message" formControlName="message" rows="6"></textarea>
+        <textarea
+          id="contact-message"
+          formControlName="message"
+          rows="6"
+          [class.form-field__control--invalid]="errorFor('message')"
+          [attr.aria-invalid]="!!errorFor('message')"
+          aria-describedby="contact-message-error"
+        ></textarea>
+
+        <p class="form-field__error" id="contact-message-error" aria-live="polite">
+          {{ errorFor('message') }}
+        </p>
       </div>
 
       <div class="contact-form__footer">
         <div class="privacy">
           <label class="privacy__label">
-            <input class="privacy__checkbox" type="checkbox" formControlName="privacyAccepted" />
+            <input
+              class="privacy__checkbox"
+              type="checkbox"
+              formControlName="privacyAccepted"
+              [attr.aria-invalid]="!!errorFor('privacyAccepted')"
+              aria-describedby="contact-privacy-error"
+            />
 
-            <span class="privacy__custom-checkbox" aria-hidden="true"></span>
+            <span
+              class="privacy__custom-checkbox"
+              [class.privacy__custom-checkbox--invalid]="errorFor('privacyAccepted')"
+              aria-hidden="true"
+            ></span>
 
             <span class="privacy__text">
               I've read the
@@ -79,10 +124,35 @@
               and agree to the processing of my data as outlined.
             </span>
           </label>
+
+          <p class="privacy__error" id="contact-privacy-error" aria-live="polite">
+            {{ errorFor('privacyAccepted') }}
+          </p>
         </div>
 
-        <button class="contact-form__submit" type="submit">Send</button>
+        <button
+          class="contact-form__submit"
+          type="submit"
+          [disabled]="form.invalid || status() === 'sending'"
+        >
+          {{ status() === 'sending' ? 'Sending …' : 'Send' }}
+        </button>
       </div>
+
+      <p
+        class="contact-form__status"
+        [class.contact-form__status--success]="status() === 'success'"
+        [class.contact-form__status--error]="status() === 'error'"
+        role="status"
+        aria-live="polite"
+      >
+        @if (status() === 'success') {
+          Thank you for your message! I will get back to you as soon as possible.
+        } @else if (status() === 'error') {
+          Unfortunately, your message could not be sent. Please try again later or email me
+          directly.
+        }
+      </p>
     </form>
   </div>
 </section>

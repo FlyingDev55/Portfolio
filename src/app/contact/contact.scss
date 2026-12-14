@@ -131,12 +131,12 @@
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 8px;
 
   &__row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 8px 22px;
   }
 
   &__footer {
@@ -144,6 +144,20 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 28px;
+  }
+
+  &__status {
+    min-height: 24px;
+    font-size: 15px;
+    line-height: 1.5;
+
+    &--success {
+      color: var(--done-color);
+    }
+
+    &--error {
+      color: var(--error);
+    }
   }
 
   &__submit {
@@ -254,10 +268,13 @@
     border-color: var(--error) !important;
   }
 
+  // Platz für die Meldung ist immer reserviert, damit nichts verspringt.
   &__error {
-    margin: 7px 0 0 24px;
+    min-height: 18px;
+    margin: 4px 0 0 24px;
     color: var(--error);
     font-size: 12px;
+    line-height: 18px;
   }
 }
 
@@ -339,10 +356,16 @@
     }
   }
 
+  &__custom-checkbox--invalid {
+    border-color: var(--error);
+  }
+
   &__error {
-    margin: 6px 0 0 28px;
+    min-height: 18px;
+    margin: 4px 0 0 28px;
     color: var(--error);
     font-size: 12px;
+    line-height: 18px;
   }
 }
 
